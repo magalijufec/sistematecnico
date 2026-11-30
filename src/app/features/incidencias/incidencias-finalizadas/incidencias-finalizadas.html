@@ -129,6 +129,14 @@
 
             <mat-select formControlName="incidencia">
 
+                <mat-option>
+
+                    <ngx-mat-select-search [formControl]="incidenciaFiltro" placeholderLabel="Buscar incidencia..."
+                        noEntriesFoundLabel="Sin resultados">
+                    </ngx-mat-select-search>
+
+                </mat-option>
+
                 <mat-option [value]="null">
                     Todas
                 </mat-option>

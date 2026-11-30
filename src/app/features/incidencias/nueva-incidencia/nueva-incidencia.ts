@@ -39,7 +39,9 @@ export class NuevaIncidenciaComponent implements OnInit {
   estadoIncidenciaId = 2;
   formulario!: FormGroup;
   clienteFiltro = new FormControl<string>('');
+  incidenciaFiltro = new FormControl<string>('');
   clientesFiltrados: ClienteCombo[] = [];
+  tareasFiltradas: any[] = [];
   origen = 'finalizado';
   private router = inject(Router);
 
@@ -99,45 +101,40 @@ export class NuevaIncidenciaComponent implements OnInit {
 
     this.cargarCatalogos();
     this.cargarClientes();
+    this.configurarFiltros();
   }
 
   cargarClientes(): void {
 
-    this.clienteService
-      .obtenerCombo()
-      .subscribe(clientes => {
+  this.clienteService
+    .obtenerCombo()
+    .subscribe(clientes => {
 
-        this.clientes = clientes;
-        this.clientesFiltrados = clientes;
+      this.clientes = clientes;
 
-        this.clienteFiltro.valueChanges.subscribe(
-          (texto: string | null) => {
+      this.clientesFiltrados = [
+        ...clientes
+      ];
 
-            const filtro =
-              this.normalizarTexto(texto ?? '');
+    });
+}
 
-            this.clientesFiltrados =
-              this.clientes.filter(cliente =>
+  cargarCatalogos(): void {
 
-                this.normalizarTexto(
-                  cliente.nombre
-                ).includes(filtro)
+  this.incidenciasService
+    .obtenerCatalogos()
+    .subscribe({
+      next: x => {
 
-              );
+        this.catalogos = x;
 
-          });
+        this.tareasFiltradas = [
+          ...this.catalogos.tareas
+        ];
 
-      });
-  }
-
-  cargarCatalogos() {
-
-    this.incidenciasService
-      .obtenerCatalogos()
-      .subscribe({
-        next: x => this.catalogos = x
-      });
-  }
+      }
+    });
+}
 
   guardar() {
 
@@ -162,11 +159,6 @@ export class NuevaIncidenciaComponent implements OnInit {
       .subscribe({
 
         next: () => {
-
-          this.toastService.success(
-            'Incidencia registrada correctamente.'
-          );
-
           this.formulario.reset();
 
           this.formulario.patchValue({
@@ -207,24 +199,44 @@ export class NuevaIncidenciaComponent implements OnInit {
 
   private configurarFiltros(): void {
 
-    this.clienteFiltro.valueChanges
-      .subscribe((texto: string | null) => {
+  // CLIENTES
+  this.clienteFiltro.valueChanges
+    .subscribe((texto: string | null) => {
 
-        const filtro =
-          this.normalizarTexto(texto ?? '');
+      const filtro =
+        this.normalizarTexto(texto ?? '');
 
-        this.clientesFiltrados =
-          this.clientes.filter(cliente =>
+      this.clientesFiltrados =
+        this.clientes.filter(cliente =>
+
+          this.normalizarTexto(
+            cliente.nombre
+          ).includes(filtro)
+
+        );
+
+    });
+
+
+  // INCIDENCIAS
+  this.incidenciaFiltro.valueChanges
+    .subscribe((texto: string | null) => {
+
+      const filtro =
+        this.normalizarTexto(texto ?? '');
+
+      this.tareasFiltradas =
+        this.catalogos?.tareas
+          ?.filter(tarea =>
 
             this.normalizarTexto(
-              cliente.nombre
+              tarea.nombre
             ).includes(filtro)
 
-          );
+          ) ?? [];
 
-      });
-
-  }
+    });
+}
 
   private normalizarTexto(texto: string): string {
 

@@ -81,7 +81,15 @@
 
             <mat-select formControlName="tareaId">
 
-                <mat-option *ngFor="let item of catalogos.tareas" [value]="item.id">
+                <mat-option>
+
+                    <ngx-mat-select-search [formControl]="incidenciaFiltro" placeholderLabel="Buscar incidencia..."
+                        noEntriesFoundLabel="Sin resultados">
+                    </ngx-mat-select-search>
+
+                </mat-option>
+
+                <mat-option *ngFor="let item of tareasFiltradas" [value]="item.id">
 
                     {{ item.nombre }}
 

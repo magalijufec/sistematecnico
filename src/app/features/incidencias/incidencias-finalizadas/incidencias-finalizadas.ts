@@ -77,7 +77,7 @@ import {
 } from '../ver-trabajo-realizado-dialog/ver-trabajo-realizado-dialog';
 import { FormControl } from '@angular/forms';
 import { NgxMatSelectSearchModule }
-from 'ngx-mat-select-search';
+  from 'ngx-mat-select-search';
 
 @Component({
   selector: 'app-incidencias-finalizadas',
@@ -112,8 +112,10 @@ export class IncidenciasFinalizadasComponent
   formularioFiltros!: FormGroup;
 
   clienteFiltro = new FormControl('');
+  incidenciaFiltro = new FormControl('');
 
   clientesOriginales: string[] = [];
+  tiposIncidenciaOriginales: string[] = [];
 
   clientes: string[] = [];
   usuarios: string[] = [];
@@ -208,10 +210,13 @@ export class IncidenciasFinalizadasComponent
         incidencias.map(x => x.usuario)
       );
 
-    this.tiposIncidencia =
+    this.tiposIncidenciaOriginales =
       this.obtenerValoresUnicos(
         incidencias.map(x => x.incidencia)
       );
+
+    this.tiposIncidencia =
+      [...this.tiposIncidenciaOriginales];
 
     this.asistencias =
       this.obtenerValoresUnicos(
@@ -219,6 +224,25 @@ export class IncidenciasFinalizadasComponent
       );
 
     this.configurarFiltroClientes();
+    this.configurarFiltroIncidencias();
+  }
+
+  private configurarFiltroIncidencias(): void {
+
+    this.incidenciaFiltro.valueChanges
+      .subscribe(texto => {
+
+        const filtro =
+          this.normalizarTexto(texto ?? '');
+
+        this.tiposIncidencia =
+          this.tiposIncidenciaOriginales.filter(
+            incidencia =>
+              this.normalizarTexto(incidencia)
+                .includes(filtro)
+          );
+
+      });
   }
 
   private configurarFiltroClientes(): void {
@@ -383,18 +407,19 @@ export class IncidenciasFinalizadasComponent
     this.formularioFiltros.reset();
 
     this.clienteFiltro.setValue('');
+    this.incidenciaFiltro.setValue('');
 
     this.clientes =
       [...this.clientesOriginales];
 
+    this.tiposIncidencia =
+      [...this.tiposIncidenciaOriginales];
+
     this.dataSource.filter = '';
 
     if (this.dataSource.paginator) {
-
       this.dataSource.paginator.firstPage();
-
     }
-
   }
 
   private convertirFechaLocal(
