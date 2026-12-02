@@ -240,14 +240,16 @@
             <ng-container matColumnDef="usuario">
 
                 <th mat-header-cell *matHeaderCellDef>
-
                     Usuario
-
                 </th>
 
                 <td mat-cell *matCellDef="let item">
 
-                    {{ item.usuario }}
+                    <span class="usuario-badge" [style.background-color]="obtenerColorUsuario(item.usuario)">
+
+                        {{ item.usuario }}
+
+                    </span>
 
                 </td>
 

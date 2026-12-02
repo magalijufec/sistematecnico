@@ -121,6 +121,7 @@ export class IncidenciasFinalizadasComponent
   usuarios: string[] = [];
   tiposIncidencia: string[] = [];
   asistencias: string[] = [];
+  coloresUsuarios = new Map<string, string>();
 
   displayedColumns: string[] = [
     'id',
@@ -132,6 +133,26 @@ export class IncidenciasFinalizadasComponent
     'incidencia',
     'guardia',
     'accion'
+  ];
+
+  private readonly paletaUsuarios: string[] = [
+    '#1976D2', // azul
+    '#D81B60', // rosa
+    '#00897B', // teal
+    '#8E24AA', // violeta
+    '#F57C00', // naranja
+    '#3949AB', // índigo
+    '#43A047', // verde
+    '#E53935', // rojo
+    '#00ACC1', // cyan
+    '#6D4C41', // marrón
+    '#5E35B1', // violeta oscuro
+    '#039BE5', // celeste
+    '#7CB342', // verde claro
+    '#C62828', // rojo oscuro
+    '#546E7A', // gris azulado
+    '#AD1457', // bordó/rosa
+    '#00695C', // verde oscuro
   ];
 
   @ViewChild(MatPaginator)
@@ -209,6 +230,8 @@ export class IncidenciasFinalizadasComponent
       this.obtenerValoresUnicos(
         incidencias.map(x => x.usuario)
       );
+
+    this.asignarColoresUsuarios();
 
     this.tiposIncidenciaOriginales =
       this.obtenerValoresUnicos(
@@ -601,5 +624,36 @@ export class IncidenciasFinalizadasComponent
         .padStart(2, '0');
 
     return `${anio}-${mes}-${dia}`;
+  }
+
+  private asignarColoresUsuarios(): void {
+
+    this.coloresUsuarios.clear();
+
+    this.usuarios.forEach((usuario, index) => {
+
+      const color =
+        this.paletaUsuarios[
+        index % this.paletaUsuarios.length
+        ];
+
+      this.coloresUsuarios.set(
+        usuario,
+        color
+      );
+
+    });
+  }
+
+  obtenerColorUsuario(
+    usuario: string | null | undefined
+  ): string {
+
+    if (!usuario) {
+      return '#78909C';
+    }
+
+    return this.coloresUsuarios.get(usuario)
+      ?? '#78909C';
   }
 }
