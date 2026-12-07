@@ -3,87 +3,53 @@ import {
   HttpInterceptorFn
 } from '@angular/common/http';
 
-import {
-  inject
-} from '@angular/core';
-
-import {
-  Router
-} from '@angular/router';
+import { inject } from '@angular/core';
 
 import {
   catchError,
   throwError
 } from 'rxjs';
 
+import { AuthService } from '../services/auth.service';
 
-export const authInterceptor:
-  HttpInterceptorFn = (
-    req,
-    next
-  ) => {
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const authService = inject(AuthService);
+  const token = authService.obtenerToken();
 
-    const router =
-      inject(Router);
+  const esPeticionDeLogin =
+    req.url.toLowerCase().includes('/auth/login');
 
-    const token =
-      localStorage.getItem(
-        'token'
-      );
+  if (
+    token &&
+    !esPeticionDeLogin &&
+    authService.tokenExpirado()
+  ) {
+    authService.logout(true);
 
-    const requestAutenticada =
-      token
-        ? req.clone({
-            setHeaders: {
-              Authorization:
-                `Bearer ${token}`
-            }
-          })
-        : req;
-
-    return next(
-      requestAutenticada
-    )
-    .pipe(
-
-      catchError(
-        (
-          error:
-            HttpErrorResponse
-        ) => {
-          if (error.status === 401) {
-
-            localStorage.removeItem(
-              'token'
-            );
-
-            localStorage.removeItem(
-              'usuario'
-            );
-
-            localStorage.removeItem(
-              'rol'
-            );
-
-            localStorage.removeItem(
-              'usuarioId'
-            );
-
-            void router.navigate(
-              ['/login'],
-              {
-                queryParams: {
-                  sesionExpirada: true
-                }
-              }
-            );
-          }
-
-          return throwError(
-            () => error
-          );
-        }
-      )
-
+    return throwError(
+      () =>
+        new Error(
+          'La sesión expiró antes de realizar la operación.'
+        )
     );
-  };
+  }
+
+  const requestAutenticada =
+    token && !esPeticionDeLogin
+      ? req.clone({
+          setHeaders: {
+            Authorization: `Bearer ${token}`
+          }
+        })
+      : req;
+
+  return next(requestAutenticada).pipe(
+    catchError((error: HttpErrorResponse) => {
+      if (error.status === 401 && !esPeticionDeLogin) {
+        authService.logout(true);
+      }
+
+      return throwError(() => error);
+    })
+  );
+};

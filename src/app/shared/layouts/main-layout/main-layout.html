@@ -1,10 +1,7 @@
 <mat-sidenav-container class="container">
 
   <!-- MENÚ LATERAL -->
-  <mat-sidenav
-    #drawer
-    [mode]="esMovil ? 'over' : 'side'"
-    [opened]="!esMovil">
+  <mat-sidenav #drawer [mode]="esMovil ? 'over' : 'side'" [opened]="!esMovil">
 
     <div class="logo">
 
@@ -18,25 +15,26 @@
 
       @for(item of menuVisible; track item.route) {
 
-        <a
-          mat-list-item
-          [routerLink]="item.route"
-          routerLinkActive="active-link"
-          (click)="navegar()">
+      <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link" (click)="navegar()">
 
-          <mat-icon>
-            {{ item.icon }}
-          </mat-icon>
+        <mat-icon>
+          {{ item.icon }}
+        </mat-icon>
 
-          <span>
-            {{ item.text }}
-          </span>
+        <span>
+          {{ item.text }}
+        </span>
 
-        </a>
+      </a>
 
       }
 
     </mat-nav-list>
+
+    <!-- VERSIÓN -->
+    <div class="version">
+      V. {{ version }}
+    </div>
 
   </mat-sidenav>
 
@@ -48,9 +46,7 @@
     <mat-toolbar color="primary">
 
       <!-- Botón menú -->
-      <button
-        mat-icon-button
-        (click)="toggleMenu()">
+      <button mat-icon-button (click)="toggleMenu()">
 
         <mat-icon>
           menu
@@ -70,8 +66,7 @@
 
 
       <!-- Notificaciones -->
-      <button
-        mat-icon-button>
+      <button mat-icon-button>
 
         <mat-icon>
           notifications
@@ -81,10 +76,7 @@
 
 
       <!-- Usuario -->
-      <button
-        mat-button
-        [matMenuTriggerFor]="menuUsuario"
-        class="usuario-menu">
+      <button mat-button [matMenuTriggerFor]="menuUsuario" class="usuario-menu">
 
         <mat-icon>
           account_circle
@@ -119,9 +111,7 @@
 <mat-menu #menuUsuario="matMenu">
 
   <!-- CAMBIAR CONTRASEÑA -->
-  <button
-    mat-menu-item
-    routerLink="/cambiar-password">
+  <button mat-menu-item routerLink="/cambiar-password">
 
     <mat-icon>
       lock_reset
@@ -135,9 +125,7 @@
 
 
   <!-- CERRAR SESIÓN -->
-  <button
-    mat-menu-item
-    (click)="cerrarSesion()">
+  <button mat-menu-item (click)="cerrarSesion()">
 
     <mat-icon>
       logout

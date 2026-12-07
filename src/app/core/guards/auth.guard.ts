@@ -10,20 +10,25 @@ import {
 
 export const authGuard: CanActivateFn = () => {
 
-  const authService =
-    inject(AuthService);
+  const authService = inject(AuthService);
 
-  const router =
-    inject(Router);
+  const router = inject(Router);
 
   if (authService.estaLogueado()) {
-
     return true;
-
   }
 
-  return router.createUrlTree([
-    '/login'
-  ]);
+  const habiaToken = authService.obtenerToken() !== null;
+
+  localStorage.removeItem('token');
+  localStorage.removeItem('usuario');
+  localStorage.removeItem('rol');
+  localStorage.removeItem('usuarioId');
+
+  return router.createUrlTree(['/login'], {
+    queryParams: habiaToken
+      ? { sesionExpirada: true }
+      : undefined
+  });
 
 };
