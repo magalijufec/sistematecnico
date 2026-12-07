@@ -49,7 +49,7 @@ export class MainLayoutComponent implements OnInit {
   nombreUsuario : string | undefined = '' ;
   esAdministrador = false;
   menuVisible: MenuItem[] = [];
-  version = '261207';
+  version = '261208';
 
   ngOnInit(): void {
 

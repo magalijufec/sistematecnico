@@ -228,7 +228,7 @@ export class IncidenciasFinalizadasComponent
 
     this.usuarios =
       this.obtenerValoresUnicos(
-        incidencias.map(x => x.usuario)
+        incidencias.map(x => x.usuarioFinalizado)
       );
 
     this.asignarColoresUsuarios();
@@ -338,7 +338,7 @@ export class IncidenciasFinalizadasComponent
 
         const coincideUsuario =
           !filtros.usuario ||
-          item.usuario === filtros.usuario;
+          item.usuarioFinalizado === filtros.usuario;
 
         const coincideIncidencia =
           !filtros.incidencia ||
