@@ -440,10 +440,8 @@ export class ClienteFormComponent
       this.form.markAllAsTouched();
       console.log('Formulario inválido:', this.form.getRawValue());
       return;
-    } const datos = this.form.getRawValue();
-    console.log('Datos que se envían al backend:', datos);
-    console.log('Provincia:', datos.provinciaId);
-    console.log('Ciudad:', datos.ciudadId);
+    } 
+    const datos = this.form.getRawValue();
     // ============================ // CREAR // ============================ 
     if (!this.esEdicion) {
       this.clienteService.crear({
