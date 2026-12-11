@@ -37,9 +37,10 @@
 }
 
 .acciones-filtros {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .resumen-resultados {
@@ -120,7 +121,7 @@ button[mat-icon-button] mat-icon {
   }
 
   .acciones-filtros {
-    justify-content: stretch;
+    justify-content: flex-start;
   }
 
   .acciones-filtros button,
