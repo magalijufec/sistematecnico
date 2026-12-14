@@ -6,6 +6,7 @@ import {
 } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../core/services/auth.service';
 
 import {
   FormBuilder,
@@ -78,6 +79,7 @@ import {
 import { FormControl } from '@angular/forms';
 import { NgxMatSelectSearchModule }
   from 'ngx-mat-select-search';
+import { EditarIncidenciaDialogComponent } from '../editar-incidencia-dialog/editar-incidencia-dialog';
 
 @Component({
   selector: 'app-incidencias-finalizadas',
@@ -162,7 +164,8 @@ export class IncidenciasFinalizadasComponent
     private incidenciasService: IncidenciasService,
     private dialog: MatDialog,
     private router: Router,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private authService: AuthService
   ) { }
 
   ngOnInit(): void {
@@ -499,6 +502,64 @@ export class IncidenciasFinalizadasComponent
         data: incidencia
       }
     );
+  }
+
+  puedeEditar(item: IncidenciaFinalizada): boolean {
+
+    const usuarioActualId = this.authService.obtenerUsuarioId();
+
+    if (usuarioActualId === null) {
+      return false;
+    }
+
+    // Solo puede editar quien creó la incidencia
+    if (item.usuarioId !== usuarioActualId) {
+      return false;
+    }
+
+    const fechaCreacion = new Date(item.fecha);
+
+    if (isNaN(fechaCreacion.getTime())) {
+      return false;
+    }
+
+    const ahora = new Date();
+
+    const diferencia =
+      ahora.getTime() - fechaCreacion.getTime();
+
+    const unaHora = 60 * 60 * 1000;
+
+    // Solo puede editar durante la primera hora
+    return diferencia >= 0 && diferencia < unaHora;
+  }
+
+  editarIncidencia(item: IncidenciaFinalizada): void {
+
+    if (!this.puedeEditar(item)) {
+      return;
+    }
+
+    const dialogRef = this.dialog.open(
+      EditarIncidenciaDialogComponent,
+      {
+        width: '700px',
+        maxWidth: '95vw',
+        maxHeight: '90vh',
+        autoFocus: false,
+        data: {
+          incidenciaId: item.id
+        }
+      }
+    );
+
+    dialogRef.afterClosed().subscribe(resultado => {
+
+      if (resultado === true) {
+        this.cargar();
+      }
+
+    });
   }
 
   exportarExcel(): void {

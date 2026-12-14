@@ -1,0 +1,150 @@
+<h2 mat-dialog-title>
+  Editar incidencia #{{ data.incidenciaId }}
+</h2>
+
+<mat-dialog-content>
+
+  <div *ngIf="cargando" class="cargando">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Cargando incidencia...</p>
+  </div>
+
+  <form
+    *ngIf="!cargando"
+    [formGroup]="formulario"
+    class="formulario">
+
+    <!-- CLIENTE -->
+    <mat-form-field appearance="outline">
+      <mat-label>Cliente</mat-label>
+
+      <mat-select formControlName="clienteId">
+
+        <mat-option
+          *ngFor="let cliente of clientes"
+          [value]="cliente.id">
+
+          {{ cliente.nombre }}
+
+        </mat-option>
+
+      </mat-select>
+    </mat-form-field>
+
+    <!-- DESTINO -->
+    <mat-form-field appearance="outline">
+      <mat-label>Destino</mat-label>
+
+      <mat-select formControlName="destinoId">
+
+        <mat-option
+          *ngFor="let destino of catalogos.destinos"
+          [value]="destino.id">
+
+          {{ destino.nombre }}
+
+        </mat-option>
+
+      </mat-select>
+    </mat-form-field>
+
+    <!-- ASISTENCIA -->
+    <mat-form-field appearance="outline">
+      <mat-label>Asistencia</mat-label>
+
+      <mat-select formControlName="asistenciaId">
+
+        <mat-option
+          *ngFor="let asistencia of catalogos.asistencias"
+          [value]="asistencia.id">
+
+          {{ asistencia.nombre }}
+
+        </mat-option>
+
+      </mat-select>
+    </mat-form-field>
+
+    <!-- INCIDENCIA -->
+    <mat-form-field appearance="outline">
+      <mat-label>Incidencia</mat-label>
+
+      <mat-select formControlName="tareaId">
+
+        <mat-option
+          *ngFor="let tarea of catalogos.tareas"
+          [value]="tarea.id">
+
+          {{ tarea.nombre }}
+
+        </mat-option>
+
+      </mat-select>
+    </mat-form-field>
+
+    <!-- OTRO -->
+    <mat-form-field
+      *ngIf="mostrarOtro"
+      appearance="outline"
+      class="campo-completo">
+
+      <mat-label>Otro</mat-label>
+
+      <textarea
+        matInput
+        rows="2"
+        formControlName="otro">
+      </textarea>
+
+    </mat-form-field>
+
+    <!-- TRABAJO REALIZADO -->
+    <mat-form-field
+      appearance="outline"
+      class="campo-completo">
+
+      <mat-label>Trabajo realizado</mat-label>
+
+      <textarea
+        matInput
+        rows="4"
+        formControlName="trabajoRealizado">
+      </textarea>
+
+    </mat-form-field>
+
+    <!-- GUARDIA -->
+    <div class="campo-completo">
+      <mat-checkbox formControlName="guardia">
+        Guardia
+      </mat-checkbox>
+    </div>
+
+  </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button
+    mat-stroked-button
+    type="button"
+    [disabled]="guardando"
+    (click)="cancelar()">
+
+    Cancelar
+
+  </button>
+
+  <button
+    mat-flat-button
+    color="primary"
+    type="button"
+    [disabled]="cargando || guardando"
+    (click)="guardar()">
+
+    {{ guardando ? 'Guardando...' : 'Guardar cambios' }}
+
+  </button>
+
+</mat-dialog-actions>

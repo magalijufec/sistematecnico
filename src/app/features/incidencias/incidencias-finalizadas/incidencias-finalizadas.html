@@ -239,7 +239,7 @@
 
                 <td mat-cell *matCellDef="let item">
                     <span class="usuario-badge" [style.background-color]="obtenerColorUsuario(item.usuarioFinalizado)">
-                    {{ item.usuarioFinalizado || '-' }}
+                        {{ item.usuarioFinalizado || '-' }}
                     </span>
                 </td>
 
@@ -328,19 +328,24 @@
             <ng-container matColumnDef="accion">
 
                 <th mat-header-cell *matHeaderCellDef>
-
                     Acción
-
                 </th>
 
                 <td mat-cell *matCellDef="let item">
 
+                    <!-- VER TRABAJO REALIZADO -->
                     <button mat-icon-button color="primary" matTooltip="Ver trabajo realizado"
                         (click)="verTrabajoRealizado(item)">
 
-                        <mat-icon>
-                            visibility
-                        </mat-icon>
+                        <mat-icon>visibility</mat-icon>
+
+                    </button>
+
+                    <!-- EDITAR INCIDENCIA -->
+                    <button *ngIf="puedeEditar(item)" mat-icon-button color="accent" matTooltip="Editar incidencia"
+                        (click)="editarIncidencia(item)">
+
+                        <mat-icon>edit</mat-icon>
 
                     </button>
 
