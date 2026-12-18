@@ -103,8 +103,6 @@ export class LoginComponent {
 
         next: respuesta => {
           this.cargando = false;
-          console.log('Respuesta login:', respuesta);
-
           localStorage.setItem(
             'token',
             respuesta.token
@@ -118,14 +116,8 @@ export class LoginComponent {
 
         error: error => {
           this.cargando = false;
-          console.error(
-            'Error login',
-            error
-          );
-
-          this.error =
-            'Usuario o contraseña incorrectos';
-
+          //console.error('Error login', error);
+          //this.error = 'Usuario o contraseña incorrectos';
         }
 
       });
